@@ -1,0 +1,1 @@
+using UnrealBuildTool;public class RallyRealismBuild:ModuleRules{public RallyRealismBuild(ReadOnlyTargetRules T):base(T){PCHUsage=PCHUsageMode.UseExplicitOrSharedPCHs;PublicDependencyModuleNames.AddRange(new[]{"Core","CoreUObject","Engine","InputCore","EnhancedInput","UMG","Slate","SlateCore","Niagara"});}}
