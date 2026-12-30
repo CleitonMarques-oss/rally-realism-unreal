@@ -1,0 +1,1 @@
+using UnrealBuildTool;public class RallyRealismEditorTarget:TargetRules{public RallyRealismEditorTarget(TargetInfo T):base(T){Type=TargetType.Editor;DefaultBuildSettings=BuildSettingsVersion.Latest;IncludeOrderVersion=EngineIncludeOrderVersion.Latest;ExtraModuleNames.Add("RallyRealism");}}
