@@ -1,20 +1,25 @@
-# Rally Realism — Unreal Engine 5.8/5.9
+# Rally Realism (UE 5.9)
 
-Projeto C++ completo (sem binários proprietários): circuito procedural fechado (~2 km), mata instanciada (900 árvores/220 pedras), poças reflexivas, neblina volumétrica + sol baixo (god rays), carro arcade com drift controlado e suspensão visual, HUD touch vertical (setas/freio/acelera), velocidade/drift na tela.
+## Requisitos
+UE 5.9, Visual Studio 2022 (Desenvolvimento de jogos com C++), Git, Python 3 não é necessário (usa o do motor).
 
-## Abrir/buildar
-1. Instale UE 5.8 (Epic Launcher) num PC com GPU, ou use build na nuvem (abaixo).
-2. Abra `RallyRealism.uproject`, aceite compilar o módulo.
-3. Play: mundo e carro nascem por código (`ARallyWorld` + `ARallyVehiclePawn`), sem mapa .umap obrigatório.
-4. WASD dirige; touch: zonas do HUD (ligar EnhancedInput Touch no editor p/ celular).
+## Compilar e rodar
+1. `powershell -ExecutionPolicy Bypass -File Scripts\setup.ps1`
+2. Abra `RallyRealism.uproject` e clique em Play.
 
-## Assets fotorrealistas (próximo passo no editor)
-Importe via Interchange os GLB CC0 já baixados em `../rally-game/` (`car.glb`, `pine.glb`, `fir.glb`, `rock.glb`) e texturas PBR ambientCG (`../rally-game/textures/`), substituindo os placeholders instanciados em `RallyWorld::Scatter` e o corpo do pawn. Chuva: crie Niagara `NS_Rain` (streaks finos + splash) e anexe à câmera.
+## Controles
+Toque: volante deslizante à esquerda; ACELERA, FREIO/RÉ e MAO à direita; CAMERA, RESET, PAUSA, FPS, QUAL no topo.
+Teclado: WASD/setas, Espaço, C, R, P, F, Q, Enter. Gamepad: analógico, gatilhos, A (freio de mão).
 
-## Build na nuvem sem PC GPU
-- **SimplyStream/Strata** (UE 5.8, WebGPU no navegador, plano Free 10 créditos): cadastro travou em 30/12/2026 — Billing Country só UK/Canada/US, Brasil fora da lista; não usar país falso/VPN. Quando liberar: `strata login --email <email>`, `strata init`, `strata ship` nesta pasta → link jogável.
-- **Pixel Streaming** (Vagon/Eagle): exige build Windows empacotado + minutos pagos de GPU; só com aprovação de gasto.
-- Android: exportar do editor (gráficos reduzidos vs PC).
+## Streaming
+1. `Scripts\package.ps1`
+2. `Scripts\start-stream.ps1`
+3. No celular: `http://IP_DO_PC/play.html` e toque em JOGAR.
+4. Encerrar: `Scripts\stop.ps1`
+Fora de casa: instale o Tailscale no PC e no celular, na mesma conta, e use o IP 100.x.y.z do PC.
 
-## Limites honestos
-Placeholders de árvore/pedra são primitivas instanciadas até importar os GLB; física é arcade própria (não Chaos Vehicle completo); chuva Niagara e áudio ainda não incluídos.
+## Margem para notch
+Acrescente `-SafeMargin=0.07` aos argumentos do jogo em start-stream.ps1.
+
+## Tempos
+Cada volta é gravada em Saved\Telemetria\voltas.csv (dentro da pasta do pacote).
