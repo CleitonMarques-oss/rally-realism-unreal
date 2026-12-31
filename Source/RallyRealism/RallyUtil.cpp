@@ -9,7 +9,7 @@ UMaterialInterface* Mat(UObject* Outer, bool bVertexColor)
 {
     const TCHAR* Path = bVertexColor ? TEXT("/Game/Rally/M_RallyVC.M_RallyVC") : TEXT("/Game/Rally/M_Rally.M_Rally");
     if (UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, Path)) return M;
-    return LoadObject<UMaterialInterface>(nullptr, TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
+    if (bVertexColor) { if (UMaterialInterface* V = LoadObject<UMaterialInterface>(nullptr, TEXT("/Engine/EngineMaterials/VertexColorMaterial.VertexColorMaterial"))) return V; if (UMaterialInterface* V = LoadObject<UMaterialInterface>(nullptr, TEXT("/Engine/EngineDebugMaterials/VertexColorMaterial.VertexColorMaterial"))) return V; } return LoadObject<UMaterialInterface>(nullptr, TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
 }
 UMaterialInterface* MatTranslucent(UObject* Outer)
 {
