@@ -2,15 +2,13 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "RallyWorld.generated.h"
-
 class UInstancedStaticMeshComponent;
 class UProceduralMeshComponent;
 class UDirectionalLightComponent;
+class USkyLightComponent;
 class USkyAtmosphereComponent;
 class UExponentialHeightFogComponent;
 class UPostProcessComponent;
-class UStaticMeshComponent;
-
 UCLASS()
 class ARallyWorld : public AActor
 {
@@ -19,48 +17,43 @@ public:
     ARallyWorld();
     virtual void BeginPlay() override;
     virtual void Tick(float DeltaSeconds) override;
-    void BuildAll();
+    void Build();
+    void BuildAll() { Build(); }
     float HeightAt(float X, float Y) const;
     float RoadHeightAt(float X, float Y) const;
-    bool IsOnRoad(float X, float Y, float* OutDist = nullptr, int32* OutIndex = nullptr) const;
-    FVector CenterAt(int32 Index) const;
-    FVector TangentAt(int32 Index) const;
-    float SurfaceZ(float X, float Y) const;
-    float GripAt(float X, float Y) const;
-    bool IsWet(float X, float Y) const;
-    float LapLength() const { return LapLen; }
-    int32 NumPoints() const { return Center.Num(); }
-    FVector StartLocation() const;
-    float StartYaw() const;
+    float SurfaceHeightAt(float X, float Y) const;
+    float SurfaceZ(float X, float Y) const { return SurfaceHeightAt(X, Y); }
+    bool IsOnRoad(const FVector& P, float* OutDist = nullptr) const;
+    bool IsOnRoad(float X, float Y, float* OutDist = nullptr, int32* OutIndex = nullptr) const { if (OutIndex) *OutIndex = NearestTrackIndex(FVector(X, Y, 0), OutDist); return IsOnRoad(FVector(X, Y, 0), OutDist); }
+    int32 NearestTrackIndex(const FVector& P, float* OutDist = nullptr) const;
+    float GripAt(const FVector& P) const;
+    float GripAt(float X, float Y) const { return GripAt(FVector(X, Y, 0)); }
+    bool IsWet(const FVector& P) const;
+    bool IsWet(float X, float Y) const { return IsWet(FVector(X, Y, 0)); }
+    FTransform StartTransform() const;
+    FVector StartLocation() const { return StartTransform().GetLocation(); }
+    float StartYaw() const { return StartTransform().Rotator().Yaw; }
+    FVector CenterAt(int32 Index) const { return Track.Num() ? Track[((Index % Track.Num()) + Track.Num()) % Track.Num()] : FVector::ZeroVector; }
+    FVector TangentAt(int32 Index) const { return Track.Num() > 1 ? (CenterAt(Index + 1) - CenterAt(Index)).GetSafeNormal2D() : FVector::ForwardVector; }
+    int32 NumPoints() const { return Track.Num(); }
+    TArray<FVector> Track;
+    int32 VillageIndex = 0;
+    float LapLength = 0.f;
 private:
-    void BuildSpline();
-    void BuildSky();
-    void BuildTerrain();
-    void BuildRoad();
-    void BuildVillage();
-    void BuildVegetation();
-    void BuildWater();
-    void BuildProps();
-    float BaseHeight(float X, float Y) const;
-    float RoadProfileZ(int32 Index) const;
-    float DistToRoad(float X, float Y, int32* OutIndex) const;
-    bool InVillage(float X, float Y) const;
-    bool NearRiver(float X, float Y) const;
-    float RiverZ() const { return -260.f; }
+    void BuildTrack(); void BuildSky(); void BuildTerrain(); void BuildRoad();
+    void BuildVillage(); void BuildVegetation(); void BuildWater(); void BuildProps();
     bool bBuilt = false;
-    TArray<FVector> Center;
-    TArray<FVector> Tangent;
-    TArray<float> CumLen;
-    float LapLen = 0.f;
-    float TimeSec = 0.f;
-    UPROPERTY() TObjectPtr<UProceduralMeshComponent> TerrainMesh;
-    UPROPERTY() TObjectPtr<UProceduralMeshComponent> RoadMesh;
-    UPROPERTY() TObjectPtr<UProceduralMeshComponent> VillageMesh;
-    UPROPERTY() TObjectPtr<UProceduralMeshComponent> WaterMesh;
+    float Time = 0.f;
+    UPROPERTY() TObjectPtr<USceneComponent> Root;
     UPROPERTY() TObjectPtr<UDirectionalLightComponent> Sun;
+    UPROPERTY() TObjectPtr<USkyLightComponent> SkyLight;
     UPROPERTY() TObjectPtr<USkyAtmosphereComponent> Sky;
     UPROPERTY() TObjectPtr<UExponentialHeightFogComponent> Fog;
     UPROPERTY() TObjectPtr<UPostProcessComponent> Post;
+    UPROPERTY() TObjectPtr<UProceduralMeshComponent> Terrain;
+    UPROPERTY() TObjectPtr<UProceduralMeshComponent> Road;
+    UPROPERTY() TObjectPtr<UProceduralMeshComponent> Village;
+    UPROPERTY() TObjectPtr<UProceduralMeshComponent> Water;
     UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> Trunks;
     UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> Canopies;
     UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> Pines;
@@ -68,10 +61,10 @@ private:
     UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> Grass;
     UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> Rocks;
     UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> Posts;
-    UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> Birds;
     UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> People;
-    TArray<FVector> BirdBase;
-    TArray<float> BirdPhase;
+    UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> Birds;
+    UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> Smoke;
     TArray<FVector> PeopleBase;
-    TArray<float> PeoplePhase;
+    TArray<FVector> BirdBase;
+    TArray<FVector> SmokeBase;
 };
