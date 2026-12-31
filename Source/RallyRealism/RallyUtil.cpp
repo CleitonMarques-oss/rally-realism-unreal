@@ -117,3 +117,45 @@ FLinearColor Vary(const FLinearColor& Base, uint32& State, float Amount)
     return FLinearColor(FMath::Clamp(Base.R * K, 0.f, 1.f), FMath::Clamp(Base.G * K, 0.f, 1.f), FMath::Clamp(Base.B * K, 0.f, 1.f), Base.A);
 }
 }
+
+namespace Rally
+{
+UStaticMesh* Shape(ERallyShape Kind)
+{
+    switch (Kind)
+    {
+    case ERallyShape::Sphere: return RallyUtil::UnitSphere();
+    case ERallyShape::Cylinder: return RallyUtil::UnitCylinder();
+    case ERallyShape::Cone: return RallyUtil::UnitCone();
+    default: return RallyUtil::UnitCube();
+    }
+}
+UMaterialInterface* DustMaterial()
+{
+    if (UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Rally/M_Dust.M_Dust"))) return M;
+    return RallyUtil::MatTranslucent(nullptr);
+}
+USceneComponent* Group(AActor* Owner, USceneComponent* Parent, const FVector& Loc)
+{
+    USceneComponent* C = NewObject<USceneComponent>(Owner);
+    C->SetupAttachment(Parent);
+    C->SetRelativeLocation(Loc);
+    C->RegisterComponent();
+    return C;
+}
+USceneComponent* Part(AActor* Owner, USceneComponent* Parent, ERallyShape Kind, const FVector& Loc, const FVector& Scale, const FLinearColor& Col, const FRotator& Rot, float Roughness, float Metallic)
+{
+    FVector S = Scale;
+    if (FMath::Max3(FMath::Abs(S.X), FMath::Abs(S.Y), FMath::Abs(S.Z)) > 20.f) S *= 0.01f;
+    USceneComponent* C = RallyUtil::AddPart(Owner, Parent, Shape(Kind), Loc, S, Col, Rot);
+    if (UStaticMeshComponent* MC = Cast<UStaticMeshComponent>(C))
+    {
+        if (UMaterialInstanceDynamic* D = Cast<UMaterialInstanceDynamic>(MC->GetMaterial(0)))
+        {
+            D->SetScalarParameterValue(TEXT("Roughness"), Roughness);
+            D->SetScalarParameterValue(TEXT("Metallic"), Metallic);
+        }
+    }
+    return C;
+}
+}
