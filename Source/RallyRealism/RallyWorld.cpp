@@ -10,7 +10,6 @@
 #include "Components/ExponentialHeightFogComponent.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Engine/PostProcessVolume.h"
-#include "Engine/SkyAtmosphereActor.h"
 #include "Engine/World.h"
 #include "Materials/MaterialInterface.h"
 static UStaticMesh* Mesh(const TCHAR* P){return LoadObject<UStaticMesh>(nullptr,P);}
@@ -93,7 +92,7 @@ void ARallyWorld::BuildSkyRainFog(){
  auto* Sun=GetWorld()->SpawnActor<ADirectionalLight>();Sun->SetActorRotation(FRotator(-38.f,35.f,0));
  if(auto* C=Sun->GetComponentByClass<UDirectionalLightComponent>()){C->SetIntensity(2.2f);C->SetLightColor(FLinearColor(1.f,0.82f,0.62f));C->SetCastShadows(true);}
  auto* Sky=GetWorld()->SpawnActor<ASkyLight>();if(auto* C=Sky->GetComponentByClass<USkyLightComponent>()){C->SetIntensity(0.85f);C->SetCastShadows(true);}
- GetWorld()->SpawnActor<ASkyAtmosphere>();
+ // SkyAtmosphere removido build web
  auto* PP=GetWorld()->SpawnActor<APostProcessVolume>();PP->bUnbound=true;
  PP->Settings.bOverride_BloomIntensity=true;PP->Settings.BloomIntensity=0.55f;
  PP->Settings.bOverride_VignetteIntensity=true;PP->Settings.VignetteIntensity=0.32f;
