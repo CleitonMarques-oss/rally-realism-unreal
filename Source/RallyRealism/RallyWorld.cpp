@@ -10,8 +10,7 @@
 #include "Components/ExponentialHeightFogComponent.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Engine/PostProcessVolume.h"
-#include "Engine/SkyAtmosphere.h"
-#include "Components/SkyAtmosphereComponent.h"
+#include "Engine/SkyAtmosphereActor.h"
 #include "Engine/World.h"
 #include "Materials/MaterialInterface.h"
 static UStaticMesh* Mesh(const TCHAR* P){return LoadObject<UStaticMesh>(nullptr,P);}

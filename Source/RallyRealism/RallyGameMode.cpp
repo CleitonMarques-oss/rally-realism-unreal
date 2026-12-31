@@ -7,4 +7,4 @@
 #include "GameFramework/Pawn.h"
 ARallyGameMode::ARallyGameMode(){DefaultPawnClass=ARallyVehiclePawn::StaticClass();HUDClass=ARallyHUD::StaticClass();}
 void ARallyGameMode::BeginPlay(){Super::BeginPlay();GetWorld()->SpawnActor<ARallyWorld>(FVector::ZeroVector,FRotator::ZeroRotator);
- if(auto* P=GetWorld()->GetFirstPlayerController() ? GetWorld()->GetFirstPlayerController()->GetPawn() : nullptr)P->SetActorLocation(FVector(32000,0,160));}
+ if(auto P=GetWorld()->GetFirstPlayerController() ? GetWorld()->GetFirstPlayerController()->GetPawn() : nullptr)P->SetActorLocation(FVector(32000,0,160));}

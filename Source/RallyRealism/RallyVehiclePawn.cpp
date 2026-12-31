@@ -39,7 +39,7 @@ void ARallyVehiclePawn::Tick(float Dt){Super::Tick(Dt);
  Body->SetRelativeLocation(FVector(0,0,FMath::Sin(SuspPhase)*4.f));
  Body->SetRelativeRotation(FRotator(FMath::Sin(SuspPhase*0.7f)*1.2f,0,-Steer*FMath::Clamp(ForwardSpeed/2000.f,0.f,1.f)*4.f));
  SetActorLocation(GetActorLocation()+Velocity*Dt,true);
- for(auto* W:Wheels)W->AddLocalRotation(FRotator(ForwardSpeed*Dt*0.9f,0,0));
+ for(auto W:Wheels)W->AddLocalRotation(FRotator(ForwardSpeed*Dt*0.9f,0,0));
 }
 void ARallyVehiclePawn::SetupPlayerInputComponent(UInputComponent* I){Super::SetupPlayerInputComponent(I);
  I->BindAxis(TEXT("Throttle"),this,&ARallyVehiclePawn::SetThrottle); I->BindAxis(TEXT("Steer"),this,&ARallyVehiclePawn::SetSteer);}
