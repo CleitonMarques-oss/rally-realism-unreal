@@ -34,3 +34,12 @@ namespace RallyUtil
     float RandRange(uint32& State, float A, float B);
     FLinearColor Vary(const FLinearColor& Base, uint32& State, float Amount);
 }
+
+enum class ERallyShape : uint8 { Box, Cube, Sphere, Cylinder, Cone };
+namespace Rally
+{
+    UStaticMesh* Shape(ERallyShape Kind);
+    UMaterialInterface* DustMaterial();
+    USceneComponent* Group(AActor* Owner, USceneComponent* Parent, const FVector& Loc);
+    USceneComponent* Part(AActor* Owner, USceneComponent* Parent, ERallyShape Kind, const FVector& Loc, const FVector& Scale, const FLinearColor& Col, const FRotator& Rot = FRotator::ZeroRotator, float Roughness = 0.8f, float Metallic = 0.f);
+}
