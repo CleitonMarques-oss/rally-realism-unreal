@@ -1,1 +1,19 @@
-{"Category":"Games","Description":"Rally Realism - vertical mobile rally, procedural forest circuit, rain","EngineAssociation":"5.9","FileVersion":3,"Modules":[{"LoadingPhase":"Default","Name":"RallyRealism","Type":"Runtime"}],"Plugins":[]}
+{
+  "Category": "Games",
+  "Description": "Rally Realism - vertical mobile rally, procedural forest circuit, rain",
+  "EngineAssociation": "5.9",
+  "FileVersion": 3,
+  "Modules": [
+    {
+      "LoadingPhase": "Default",
+      "Name": "RallyRealism",
+      "Type": "Runtime"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "PixelStreaming2",
+      "Enabled": true
+    }
+  ]
+}
