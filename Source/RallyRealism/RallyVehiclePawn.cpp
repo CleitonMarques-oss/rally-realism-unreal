@@ -7,6 +7,8 @@
 #include "UObject/ConstructorHelpers.h"
 #include "Components/InputComponent.h"
 #include "Materials/MaterialInterface.h"
+#include "GameFramework/PlayerController.h"
+#include "Engine/GameViewportClient.h"
 ARallyVehiclePawn::ARallyVehiclePawn(){PrimaryActorTick.bCanEverTick=true;AutoPossessPlayer=EAutoReceiveInput::Player0;
  Body=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Body"));RootComponent=Body;
  static ConstructorHelpers::FObjectFinder<UStaticMesh> Cube(TEXT("/Engine/BasicShapes/Cube.Cube"));
@@ -23,6 +25,14 @@ void ARallyVehiclePawn::BeginPlay(){Super::BeginPlay();
   if(auto* M=UMaterialInstanceDynamic::Create(Base,this)){M->SetVectorParameterValue(TEXT("Color"),FLinearColor(0.02f,0.12f,0.85f));Body->SetMaterial(0,M);}}
 float ARallyVehiclePawn::GetDriftDeg() const { if(Velocity.Size()<100)return 0; return FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(FVector::DotProduct(Velocity.GetSafeNormal(),GetActorForwardVector()),-1.f,1.f))); }
 void ARallyVehiclePawn::Tick(float Dt){Super::Tick(Dt);
+ // Pixel Streaming no celular: toque/mouse segurado dirige (cima acelera, baixo freia/re, lados viram)
+ if(APlayerController* PC=Cast<APlayerController>(GetController())){
+   float MX=0,MY=0; int32 SX=0,SY=0; PC->GetViewportSize(SX,SY);
+   if(SX>0&&SY>0&&PC->GetMousePosition(MX,MY)&&PC->IsInputKeyDown(EKeys::LeftMouseButton)){
+     Steer=FMath::Clamp((MX/SX-0.5f)*2.4f,-1.f,1.f);
+     Throttle=MY<SY*0.62f?1.f:-0.65f;
+   }
+ }
  FVector Fwd=GetActorForwardVector(),Right=GetActorRightVector();
  float ForwardSpeed=FVector::DotProduct(Velocity,Fwd);
  bool Drifting=FMath::Abs(Steer)>0.55f&&ForwardSpeed>900.f;
