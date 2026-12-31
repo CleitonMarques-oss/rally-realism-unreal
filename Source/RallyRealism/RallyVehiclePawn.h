@@ -10,5 +10,5 @@ public: ARallyVehiclePawn(); virtual void Tick(float Dt) override; virtual void 
  UPROPERTY(EditAnywhere) float EngineAccel=1400.f; UPROPERTY(EditAnywhere) float MaxSpeed=3800.f; UPROPERTY(EditAnywhere) float Grip=7.5f; UPROPERTY(EditAnywhere) float DriftGrip=2.2f;
 protected: virtual void BeginPlay() override;
  UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Body; UPROPERTY(VisibleAnywhere) TObjectPtr<USpringArmComponent> Arm; UPROPERTY(VisibleAnywhere) TObjectPtr<UCameraComponent> Camera;
- TArray<TObjectPtr<UStaticMeshComponent>> Wheels; FVector Velocity=FVector::ZeroVector; float Throttle=0,Steer=0,YawRate=0; bool bBrake=false; float SuspPhase=0;
+ UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Wheels; FVector Velocity=FVector::ZeroVector; float Throttle=0,Steer=0,YawRate=0; bool bBrake=false; float SuspPhase=0;
 };
