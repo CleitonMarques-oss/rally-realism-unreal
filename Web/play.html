@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Rally</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none;overscroll-behavior:none}
+iframe{border:0;width:100%;height:100%;display:block}
+button{position:fixed;inset:0;width:100%;font:bold 8vmin sans-serif;background:#16324a;color:#fff;border:0}
+#rotate{display:none;position:fixed;inset:0;background:#000;color:#fff;font:6vmin sans-serif;align-items:center;justify-content:center;z-index:5}
+@media(orientation:portrait){#rotate{display:flex}}
+</style>
+</head>
+<body>
+<iframe id="game" allow="autoplay; fullscreen" src="about:blank"></iframe>
+<button id="go">JOGAR</button>
+<div id="rotate">Gire o celular</div>
+<script>
+const URL_GAME="player.html?AutoConnect=true&AutoPlayVideo=true&StartVideoMuted=false&HoveringMouse=true&FakeMouseWithTouches=false&TouchInput=true&MaxReconnectAttempts=20";
+const frame=document.getElementById("game");
+const go=document.getElementById("go");
+let started=false;
+go.onclick=async()=>{try{await document.documentElement.requestFullscreen();await screen.orientation.lock("landscape");}catch(e){console.log(e.message);}go.style.display="none";if(!started){started=true;frame.src=URL_GAME;}};
+document.addEventListener("visibilitychange",()=>{if(!started)return;frame.src=document.hidden?"about:blank":URL_GAME;});
+window.addEventListener("online",()=>{if(started)frame.src=URL_GAME;});
+</script>
+</body>
+</html>
