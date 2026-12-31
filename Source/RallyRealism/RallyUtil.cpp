@@ -95,7 +95,7 @@ UInstancedStaticMeshComponent* MakeISM(AActor* Owner, UStaticMesh* Mesh, bool bS
     ISM->SetCastShadow(bShadow);
     ISM->NumCustomDataFloats = 3;
     ISM->RegisterComponent();
-    ISM->SetMaterial(0, Mat(Owner, false));
+    if (UMaterialInstanceDynamic* D = UMaterialInstanceDynamic::Create(Mat(Owner, false), Owner)) { D->SetVectorParameterValue(TEXT("Color"), FLinearColor(0.10f, 0.30f, 0.09f)); ISM->SetMaterial(0, D); } else ISM->SetMaterial(0, Mat(Owner, false));
     return ISM;
 }
 void AddInstance(UInstancedStaticMeshComponent* ISM, const FTransform& Xf, const FLinearColor& Col)
