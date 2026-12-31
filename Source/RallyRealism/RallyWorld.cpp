@@ -124,7 +124,7 @@ FTransform ARallyWorld::StartTransform() const
 void ARallyWorld::BuildSky()
 {
     Sun->SetRelativeRotation(FRotator(-38.f, -122.f, 0.f));
-    Sun->SetIntensity(3.2f);
+    Sun->SetIntensity(10.f);
     Sun->SetLightColor(FLinearColor(1.f, 0.93f, 0.82f));
     Sun->SetCastShadows(true);
     Sun->DynamicShadowDistanceMovableLight = 45000.f;
@@ -140,8 +140,8 @@ void ARallyWorld::BuildSky()
     Fog->SetStartDistance(9000.f);
     Post->bUnbound = true;
     FPostProcessSettings& S = Post->Settings;
-    S.bOverride_AutoExposureMethod = true; S.AutoExposureMethod = AEM_Manual;
-    S.bOverride_AutoExposureBias = true; S.AutoExposureBias = 0.15f;
+    S.bOverride_AutoExposureMethod = true; S.AutoExposureMethod = AEM_Histogram;
+    S.bOverride_AutoExposureBias = true; S.AutoExposureBias = 1.0f;
     S.bOverride_ColorSaturation = true; S.ColorSaturation = FVector4(1.06f, 1.06f, 1.06f, 1.f);
     S.bOverride_ColorContrast = true; S.ColorContrast = FVector4(1.04f, 1.04f, 1.04f, 1.f);
     S.bOverride_VignetteIntensity = true; S.VignetteIntensity = 0.22f;
